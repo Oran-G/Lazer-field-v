@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lazer Field — Tie Fighter vs X-Wing</title>
+  <style>
+    @font-face {
+      font-family: 'OpenSans';
+      src: url('/assets/fonts/OpenSans-Regular.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'OpenSans', sans-serif;
+    }
+    #game-container {
+      position: relative;
+      width: 580px;
+      height: 425px;
+    }
+    canvas {
+      display: block;
+    }
+    #hud {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+    #hud.interactive {
+      pointer-events: auto;
+    }
+    .score {
+      position: absolute;
+      top: 10px;
+      color: #fff;
+      font-size: 20px;
+      font-family: 'OpenSans', sans-serif;
+    }
+    #p1-score { left: 20px; }
+    #p2-score { right: 20px; }
+    #winner-overlay {
+      display: none;
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      font-family: 'OpenSans', sans-serif;
+    }
+    #winner-overlay.visible {
+      display: flex;
+    }
+    #winner-text {
+      font-size: 40px;
+      margin-bottom: 20px;
+    }
+    #restart-text {
+      font-size: 28px;
+    }
+    #instructions-overlay {
+      display: flex;
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      font-family: 'OpenSans', sans-serif;
+      background: rgba(0,0,0,0.85);
+      z-index: 20;
+      pointer-events: auto;
+    }
+    #instructions-overlay.hidden {
+      display: none;
+    }
+    #instructions-overlay h1 {
+      font-size: 36px;
+      margin-bottom: 24px;
+    }
+    #instructions-overlay .controls {
+      font-size: 16px;
+      line-height: 2;
+      text-align: center;
+    }
+    #instructions-overlay .start-hint {
+      margin-top: 30px;
+      font-size: 22px;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+  <div id="game-container">
+    <div id="hud">
+      <div class="score" id="p1-score">Player 1: 0</div>
+      <div class="score" id="p2-score">Player 2: 0</div>
+      <div id="winner-overlay">
+        <div id="winner-text"></div>
+        <div id="restart-text">Press Enter to play again</div>
+      </div>
+    </div>
+    <div id="instructions-overlay">
+      <h1>Lazer Field</h1>
+      <div class="controls">
+        <strong>Player 1 (Tie Fighter — bottom):</strong><br/>
+        Arrow Left / Right to move &nbsp;|&nbsp; Up or Down to shoot &nbsp;|&nbsp; "/" to toggle burst<br/><br/>
+        <strong>Player 2 (X-Wing — top):</strong><br/>
+        A / D to move &nbsp;|&nbsp; W or S to shoot &nbsp;|&nbsp; Q to toggle burst<br/><br/>
+        Press H to show hitboxes
+      </div>
+      <div class="start-hint">Press Enter to start</div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </div>
+</body>
+</html>
